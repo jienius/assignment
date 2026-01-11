@@ -1,0 +1,13 @@
+.
+--dir
+app
+--dir
+config
+--dir
+lib
+--ignore=/db/
+--ignore=/vendor/
+--ignore=/public/
+--ignore=/tmp/
+--ignore=/node_modules/
+--ignore=/log/

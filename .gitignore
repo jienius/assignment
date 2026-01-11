@@ -55,3 +55,6 @@ yarn-debug.log*
 # Ignore database
 *.sqlite3
 *.sqlite3-journal
+
+# Ignore master key for decrypting credentials and more.
+/config/master.key

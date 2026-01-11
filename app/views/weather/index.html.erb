@@ -1,0 +1,35 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h1 class="h3 mb-0">Weather Forecast</h1>
+        </div>
+        <div class="card-body">
+          <%= form_with url: weather_search_path, method: :get, local: true, class: "mb-4" do |f| %>
+            <div class="input-group">
+              <%= f.text_field :address, 
+                  class: "form-control form-control-lg", 
+                  placeholder: "Enter an address (e.g., 1600 Amphitheatre Parkway, Mountain View, CA 94043)",
+                  required: true,
+                  autofocus: true %>
+              <%= f.submit "Search", class: "btn btn-primary btn-lg" %>
+            </div>
+          <% end %>
+
+          <% if flash[:alert] %>
+            <div class="alert alert-danger" role="alert">
+              <%= flash[:alert] %>
+            </div>
+          <% end %>
+
+          <% if flash[:notice] %>
+            <div class="alert alert-success" role="alert">
+              <%= flash[:notice] %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

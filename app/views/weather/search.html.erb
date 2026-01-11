@@ -1,0 +1,65 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-10">
+      <!-- Back to search -->
+      <div class="mb-3">
+        <%= link_to "← Back to Search", root_path, class: "btn btn-outline-secondary" %>
+      </div>
+
+      <% if @forecast %>
+        <div class="card">
+          <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <div>
+              <h2 class="h4 mb-0">Weather Forecast for <%= @forecast.address %></h2>
+              <small class="text-white-50">Zip Code: <%= @forecast.zip_code %></small>
+            </div>
+            <% if @forecast.cached %>
+              <span class="badge bg-warning" style="font-size: 0.875rem; padding: 0.35em 0.65em; color: #000 !important;">
+                ⏱ Cached Result
+              </span>
+            <% end %>
+          </div>
+          <div class="card-body">
+            <!-- Current Temperature -->
+            <% if @forecast.current_temperature %>
+              <div class="text-center mb-4 p-3 bg-light rounded">
+                <h3 class="h2 mb-2">Current Temperature</h3>
+                <div class="display-4 text-primary">
+                  <%= @forecast.current_temperature %>°F
+                </div>
+              </div>
+            <% end %>
+            
+            <!-- 5-Day Forecast -->
+            <h3 class="h5 mb-4">5-Day Forecast</h3>
+            <div class="row">
+              <% @forecast.extended.each do |day| %>
+                <div class="col-md-6 col-lg-4 mb-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h5 class="card-title"><%= day.date %></h5>
+                      <div class="mb-2">
+                        <% if day.icon %>
+                          <img src="https://openweathermap.org/img/wn/<%= day.icon %>@2x.png" alt="<%= day.description %>" class="weather-icon">
+                        <% end %>
+                        <span class="text-muted"><%= day.description %></span>
+                      </div>
+                      <div class="d-flex justify-content-between">
+                        <div>
+                          <strong>High:</strong> <%= day.high %>°F
+                        </div>
+                        <div>
+                          <strong>Low:</strong> <%= day.low %>°F
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+# Development Dockerfile
+FROM ruby:3.1.3-slim
+
+# Install dependencies
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y \
+    build-essential \
+    git \
+    libpq-dev \
+    curl \
+    libvips \
+    sqlite3 \
+    redis-tools \
+    && rm -rf /var/lib/apt/lists /var/cache/apt/archives
+
+# Set working directory
+WORKDIR /rails
+
+# Set environment variables
+ENV RAILS_ENV=development \
+    BUNDLE_PATH=/usr/local/bundle \
+    BUNDLE_WITHOUT=
+
+# Install gems (with dev and test groups)
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+
+# Copy application code
+COPY . .
+
+# Create necessary directories
+RUN mkdir -p tmp/pids log storage tmp/cache
+
+# Make bin scripts executable
+RUN chmod +x bin/*
+
+# Expose port
+EXPOSE 3000
+
+# Default command
+CMD ["bin/rails", "server", "-b", "0.0.0.0"]
