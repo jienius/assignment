@@ -285,10 +285,12 @@ GEM
       actionpack (>= 6.1)
       activesupport (>= 6.1)
       sprockets (>= 3.0.0)
-    sqlite3 (1.7.3-aarch64-linux)
-    sqlite3 (1.7.3-arm64-darwin)
-    sqlite3 (1.7.3-x86_64-darwin)
-    sqlite3 (1.7.3-x86_64-linux)
+    sqlite3 (2.8.1-aarch64-linux-gnu)
+    sqlite3 (2.8.1-aarch64-linux-musl)
+    sqlite3 (2.8.1-arm64-darwin)
+    sqlite3 (2.8.1-x86_64-darwin)
+    sqlite3 (2.8.1-x86_64-linux-gnu)
+    sqlite3 (2.8.1-x86_64-linux-musl)
     tapioca (0.16.11)
       benchmark
       bundler (>= 2.2.25)
@@ -358,7 +360,7 @@ DEPENDENCIES
   sorbet-rails (~> 0.7.0)
   sorbet-runtime
   spring
-  sqlite3 (~> 1.4)
+  sqlite3 (~> 2.8)
   tapioca
   turbolinks (~> 5)
   tzinfo-data
