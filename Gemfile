@@ -28,7 +28,7 @@ group :test do
   gem 'vcr'
 end
 
-gem 'sqlite3', '~> 1.4'
+gem 'sqlite3', '~> 2.8'
 gem 'redis', '~> 4.5'
 gem 'faraday', '~> 2.0'
 gem 'faraday-retry', '~> 2.0'
