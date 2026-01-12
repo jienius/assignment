@@ -29,7 +29,7 @@ group :test do
 end
 
 gem 'sqlite3', '~> 1.4'
-gem 'redis', '~> 4.5'
+gem 'redis', '~> 5.4'
 gem 'faraday', '~> 2.0'
 gem 'faraday-retry', '~> 2.0'
 gem 'geocoder', '~> 1.8'
